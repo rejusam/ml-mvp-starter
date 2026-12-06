@@ -33,7 +33,8 @@ Each level fixes a problem the level before it cannot.
 
 ## Part A: deploy it (no laptop setup needed)
 
-1. Open the starter repository on GitHub. Click **Use this template**, then
+1. Open the starter repository on GitHub:
+   <https://github.com/rejusam/ml-mvp-starter>. Click **Use this template**, then
    **Create a new repository**. Name it `my-first-model`. Keep it **Public**.
 2. Go to <https://share.streamlit.io> and sign in with GitHub.
 3. Click **Create app**, then **Yup, I have an app**.
@@ -54,7 +55,9 @@ them (Level 4).
 
 1. In your repository on GitHub, open `streamlit_app.py`, click the pencil.
 2. Change the title line to your own title. Click **Commit changes**.
-3. Open the **Actions** tab. Watch `check-the-model` turn into a green tick.
+3. Open the **Actions** tab and click the newest run. Watch the `check` job
+   turn into a green tick (about 40 seconds). The `image` job after it builds
+   your Docker box and takes about 7 minutes: let it run.
    (If GitHub asks you to enable workflows, click the button.)
 4. Refresh your app. Your new title is live.
 
@@ -62,7 +65,7 @@ them (Level 4).
 
 1. Open `config.py`, click the pencil.
 2. Delete three of the four lines in `FEATURES`, keep only `"body_mass_g",`.
-3. Commit. Watch the Actions tab.
+3. Commit. Watch the `check` job on the Actions tab.
 4. You will see a red cross: `assert 0.767 >= 0.9`. The quality gate caught a
    weaker model.
 5. Put the three lines back and commit. Green again.
@@ -153,6 +156,7 @@ Anyone with Docker can now run your model with one line (use lower case):
 docker run --rm -p 7860:7860 ghcr.io/your-github-name/my-first-model:latest
 ```
 
+Your box is ready about 7 minutes after a green push (the `image` job).
 If it asks for a login: open the package, **Package settings**,
 **Change visibility**, **Public**.
 
