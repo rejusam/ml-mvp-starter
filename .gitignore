@@ -1,0 +1,11 @@
+# Secrets never go to GitHub
+.env
+.streamlit/secrets.toml
+
+# Python leftovers
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# model.joblib and metrics.json are NOT ignored on purpose:
+# the cloud app needs them.

@@ -1,0 +1,7 @@
+# Keep secrets and leftovers out of the image
+.env
+.streamlit/secrets.toml
+.git
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/

@@ -1,0 +1,6 @@
+{
+  "test_accuracy": 1.0,
+  "trained_on": "2026-12-07",
+  "training_rows": 258,
+  "scikit_learn_version": "1.9.0"
+}

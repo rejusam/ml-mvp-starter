@@ -1,0 +1,66 @@
+# Level 2 + 3: GitHub runs this on every push and pull request.
+# Job 1 (check): get the code, install, train, test.
+#                Red cross = a check failed = fix before shipping.
+# Job 2 (image): only if job 1 passed, and only on main: build the Docker
+#                image and publish it to ghcr.io so any computer can run it.
+name: check-the-model
+
+on: [push, pull_request]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Install Python 3.11
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Install the libraries
+        run: pip install -r requirements.txt pytest
+
+      - name: Train the model
+        run: python train.py
+
+      - name: Run the checks
+        run: pytest -q
+
+  image:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Work out the image name (the registry needs lower case)
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+
+      - name: Allow building for other chip types (Apple Silicon too)
+        uses: docker/setup-qemu-action@v4
+
+      - name: Set up the image builder
+        uses: docker/setup-buildx-action@v4
+
+      - name: Log in to GitHub's image store
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build the image and publish it
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            ${{ env.IMAGE }}:latest
+            ${{ env.IMAGE }}:${{ github.sha }}
