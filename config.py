@@ -31,6 +31,3 @@ CONFIDENCE_WARNING = 0.60
 
 # Level 6: below this p-value, monitor.py calls a column "drifted"
 DRIFT_ALERT = 0.01
-    "culmen_length_mm",
-    "culmen_depth_mm",
-    "flipper_length_mm",
