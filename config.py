@@ -24,7 +24,7 @@ METRICS_FILE = "metrics.json"
 
 # Level 7: the quality budget.
 # A new model must score at least this on the test set, or it is not shipped.
-QUALITY_TARGET = 0.90
+QUALITY_TARGET = 1.90
 
 # Below this confidence the app tells the user "not sure"
 CONFIDENCE_WARNING = 0.60
