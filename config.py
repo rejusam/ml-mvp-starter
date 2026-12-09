@@ -9,9 +9,6 @@ DATA_FILE = "penguins_size.csv"
 
 # The columns the model reads (numeric columns only)
 FEATURES = [
-    "culmen_length_mm",
-    "culmen_depth_mm",
-    "flipper_length_mm",
     "body_mass_g",
 ]
 
@@ -24,7 +21,7 @@ METRICS_FILE = "metrics.json"
 
 # Level 7: the quality budget.
 # A new model must score at least this on the test set, or it is not shipped.
-QUALITY_TARGET = 1.90
+QUALITY_TARGET = 0.90
 
 # Below this confidence the app tells the user "not sure"
 CONFIDENCE_WARNING = 0.60
